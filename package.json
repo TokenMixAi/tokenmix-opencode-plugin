@@ -1,6 +1,6 @@
 {
   "name": "@tokenmix/opencode-plugin",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "OpenCode plugin that adds tokenmix.ai account tools (top-up, model catalog, balance hints) and a chat session usage tracker.",
   "type": "module",
   "main": "./dist/index.js",

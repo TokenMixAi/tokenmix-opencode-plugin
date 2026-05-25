@@ -49,3 +49,31 @@ export function resolveBaseUrl(input?: string | null): string {
   if (!/^https?:\/\//.test(trimmed)) return DEFAULT_BASE_URL
   return trimmed
 }
+
+// GET /v1/wallet — API key authenticated wallet info for the key's owner.
+// Backend returns micro-USD (1 USD = 1_000_000); the plugin formats for display.
+export interface WalletInfo {
+  balance: number
+  frozen: number
+  gift_balance: number
+  total_used: number
+  total_topup: number
+  currency: string
+}
+
+export async function fetchWallet(baseUrl: string, apiKey: string): Promise<WalletInfo> {
+  const res = await fetch(`${baseUrl}/v1/wallet`, {
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      Accept: "application/json",
+    },
+  })
+  if (!res.ok) {
+    throw new Error(`tokenmix /v1/wallet returned HTTP ${res.status}`)
+  }
+  const body = (await res.json()) as ApiResponse<WalletInfo>
+  if (body.code !== 0) {
+    throw new Error(`tokenmix /v1/wallet error: ${body.message}`)
+  }
+  return body.data
+}

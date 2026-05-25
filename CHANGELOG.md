@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.2.0] - 2026-05-25
+
+### Added
+- **Live balance** in `tokenmix_balance`. The tool now calls `GET /v1/wallet` (API-key authenticated) and returns actual numbers — balance, gift credit, total spent, plus a top-up link.
+- New `chat.params` hook sniffs the resolved provider config to pick up the active `sk-tm-...` API key and base URL. No extra plugin configuration required — works as long as OpenCode is pointed at tokenmix.
+
+### Requires
+- Backend must serve `GET /v1/wallet`. Shipped together with this plugin release; if the endpoint is not deployed yet, the tool gracefully falls back to a dashboard link.
+
 ## [0.1.2] - 2026-05-25
 
 ### Notes
