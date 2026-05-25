@@ -1,0 +1,16 @@
+# Changelog
+
+## [0.1.0] - 2026-05-25
+
+First public release.
+
+### Added
+- Custom tools the OpenCode agent can call:
+  - `tokenmix_balance` — returns a dashboard link for the user to check balance
+  - `tokenmix_topup` — opens `tokenmix.ai/dashboard/credits` in the default browser
+  - `tokenmix_models` — fetches `https://api.tokenmix.ai/api/models?per_page=500` and returns a markdown table grouped by model type, with input/output prices
+- Compatible with `@opencode-ai/plugin >= 1.15.0`
+
+### Notes
+- v0.1 does not yet track per-session token usage or query live balance — these depend on a backend `/v1/wallet` endpoint (planned for v0.2).
+- The plugin is registered as a server-side plugin (no TUI surface in v0.1).
