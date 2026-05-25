@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.1.2] - 2026-05-25
+
+### Notes
+- Skipped 0.1.1; identical code as 0.1.0 / 0.1.1 — republish to make `@tokenmix/opencode-plugin` (scoped) the canonical name. Two interim unscoped publishes (`tokenmix-coding-plugin@0.1.0`, `tokenmix-opencode-plugin@0.1.2`) were created during diagnostics and are now deprecated; install `@tokenmix/opencode-plugin` instead.
+
 ## [0.1.0] - 2026-05-25
 
 First public release.
