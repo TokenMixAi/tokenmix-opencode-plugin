@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.3.0] - 2026-05-29
+
+### Added
+- **`tokenmix_usage` tool** — reports the current session's token usage (input / output / total), tracked from `message.updated` events. Stores the latest value per message, so streaming replies aren't double-counted.
+- **Low-balance toast** — after the assistant goes idle, the plugin checks your wallet (throttled to once a minute) and shows a one-time warning toast when available balance drops below a threshold (re-arms once you recover). Configure with `["@tokenmix/opencode-plugin", { "lowBalanceThreshold": 2 }]` (USD; default 1). Every wallet/TUI call is wrapped so a failure never disrupts the session.
+
+### Internal
+- Added a Vitest suite for the pure logic (usage accumulation, throttle + warn-once monitor, USD formatting); `formatUSD` extracted to a shared module.
+
 ## [0.2.0] - 2026-05-25
 
 ### Added

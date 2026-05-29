@@ -1,18 +1,9 @@
 import { tool, type ToolDefinition } from "@opencode-ai/plugin/tool"
 import { fetchWallet } from "../api/client.js"
 import { getTokenmixContext } from "../state.js"
+import { formatUSD } from "../format.js"
 
 const DASHBOARD_URL = "https://tokenmix.ai/dashboard"
-
-// 1 USD = 1,000,000 micro-USD. Format the same way the tokenmix.ai site does:
-// up to 2 decimal places, no trailing zeros (so $1.00 shows as $1, $1.50 as $1.50).
-function formatUSD(microUsd: number): string {
-  const usd = microUsd / 1_000_000
-  if (Math.abs(usd) >= 1) {
-    return usd.toFixed(2).replace(/\.?0+$/, "")
-  }
-  return usd.toFixed(6).replace(/\.?0+$/, "")
-}
 
 export const balanceTool: ToolDefinition = tool({
   description:
